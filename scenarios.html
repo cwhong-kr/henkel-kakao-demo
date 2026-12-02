@@ -140,7 +140,7 @@
   <header class="hero">
     <p class="label">고객 미팅 제안안</p>
     <h1>카카오톡 헤어케어 상담 시나리오</h1>
-    <p>모발 고민에 맞는 제품을 찾고, 사용법·가격을 확인하고, 필요할 때 상담을 요청하는 흐름입니다.</p>
+    <p>제품 추천과 사용법부터 시술 후 홈케어, 살롱 검색, 가격과 상담 문의까지 확인해 보세요.</p>
   </header>
 
   <section class="flow panel" aria-labelledby="journey-title">
@@ -169,7 +169,7 @@
         <text class="note" x="112" y="104" text-anchor="middle">메뉴 선택 또는 직접 질문</text>
         <rect class="node" x="272" y="56" width="208" height="64" rx="6"/>
         <text class="title" x="376" y="83" text-anchor="middle">문의 유형 확인</text>
-        <text class="note" x="376" y="104" text-anchor="middle">제품·사용법·가격·상담</text>
+        <text class="note" x="376" y="104" text-anchor="middle">제품·홈케어·살롱·상담</text>
         <path class="node question" d="M624 40 L708 88 L624 136 L540 88 Z"/>
         <text class="title" x="624" y="85" text-anchor="middle">답변할 정보가</text>
         <text class="title" x="624" y="106" text-anchor="middle">있나요?</text>
@@ -182,7 +182,7 @@
       </svg>
       <ol class="mobile-flow" aria-label="고객 상담 단계">
         <li><strong>카카오톡에서 문의</strong><span>메뉴를 선택하거나 직접 질문합니다.</span></li>
-        <li><strong>문의 유형과 답변 가능 여부 확인</strong><span>제품·사용법·가격·상담 중 고객 문의를 파악합니다.</span></li>
+        <li><strong>문의 유형과 답변 가능 여부 확인</strong><span>제품·홈케어·살롱·상담 중 고객 문의를 파악합니다.</span></li>
         <li class="decision">
           <div><strong>정보 확인됨</strong><span>카드와 말풍선으로 답변합니다.</span></div>
           <div><strong>정보 부족</strong><span>다시 묻거나 상담 경로를 안내합니다.</span></div>
@@ -208,7 +208,7 @@
       </details>
 
       <details>
-        <summary class="columns"><span class="case">제품 상세·사용법</span><span class="ask">“그 제품은 어떻게 써요?”</span><span class="route-copy">직전에 본 제품 확인 → 사용법과 공식 자료 안내</span><span class="status">시연 가능</span></summary>
+        <summary class="columns"><span class="case">제품 상세·사용법</span><span class="ask">“그 제품은 어떻게 써요?”</span><span class="route-copy">직전에 본 제품 확인 → 사용법과 한국어 브랜드 안내</span><span class="status">시연 가능</span></summary>
         <div class="detail">
           <div><h3>대화 예시</h3><p><strong>챗봇</strong> 모이스처 킥 샴푸는 공식 자료에 1~2분 사용 후 헹구는 타입으로 안내돼요. 구매하신 제품의 라벨도 확인해 주세요.</p></div>
           <div class="condition"><h3>운영 조건</h3><p>제품을 특정할 수 없으면 제품명을 다시 묻습니다. 국내 라벨과 본사 자료가 다른 경우 적용할 정보 기준을 정합니다.</p></div>
@@ -220,6 +220,22 @@
         <div class="detail">
           <div><h3>대화 예시</h3><p><strong>챗봇</strong> 리페어 레스큐+는 손상된 모발용이고, 모이스처 킥은 일반·건조 모발과 웨이브 모발을 위한 수분 케어용이에요.</p><p>제품 카드의 <strong>비교에 담기</strong>와 빠른 답장으로 두 제품을 선택합니다.</p></div>
           <div class="condition"><h3>운영 조건</h3><p>두 제품에 공통으로 확인된 항목만 비교합니다. 효과 우열이나 미확인 성능은 비교 항목에서 제외합니다.</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary class="columns"><span class="case">살롱 시술 후 홈케어</span><span class="ask">“탈색하고 집에서 어떻게 관리해요?”</span><span class="route-copy">시술 후 고민 선택 → 홈케어 순서·제품 안내</span><span class="status">시연 가능</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 탈색 후 손상이 고민이라면 리페어 레스큐+를 살펴보세요. 샴푸로 세정한 뒤 컨디셔너 또는 트리트먼트를 사용하고 필요하면 스프레이 컨디셔너로 마무리해요.</p><p>제품 카드에서 샴푸 상세나 한국어 브랜드 페이지를 열 수 있어요.</p></div>
+          <div class="condition"><h3>운영 조건</h3><p>국내 취급 제품과 라벨을 기준으로 루틴을 승인합니다. 시술 직후 관리에는 담당 디자이너의 안내를 우선합니다.</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary class="columns"><span class="case">제품을 사용하는 살롱 찾기</span><span class="ask">“분당에서 이 제품을 쓰는 살롱이 있어요?”</span><span class="route-copy">제품·지역 선택 → 카카오맵 검색과 국내 문의</span><span class="status sample">지도 검색 시연</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 분당에서 살롱 후보를 검색할 수 있어요. 방문 전에 리페어 레스큐+ 샴푸 사용 여부를 매장에 확인해 주세요.</p><p>검색 카드에서 카카오맵 또는 국내 문의 페이지를 엽니다.</p></div>
+          <div class="condition"><h3>운영 조건</h3><p>제품별로 확인된 살롱을 안내하려면 제휴 매장 목록과 매장별 취급 제품 정보가 필요합니다.</p></div>
         </div>
       </details>
 
@@ -250,16 +266,17 @@
   </section>
 
   <section class="panel handoff" aria-labelledby="meeting-title">
-    <div class="section-head"><h2 id="meeting-title">미팅에서 정할 사항</h2><p>1차 범위는 제품 추천·사용법·비교를 우선 제안합니다.</p></div>
+    <div class="section-head"><h2 id="meeting-title">미팅에서 정할 사항</h2><p>국내 제품 정보와 살롱 데이터의 제공 범위를 확인합니다.</p></div>
     <div class="handoff-grid">
       <div><h3>국내 운영팀 · 제품과 판매 정보</h3><p>시연 제품의 국내 판매 여부, 한국어 제품명·공식 안내 문구, 가격·구매처 공개 범위를 정합니다.</p></div>
       <div><h3>본사 API 담당 · 제공 데이터</h3><p>제품·가격의 제공 범위, 한국어 정보 유무, API가 자료와 완성 답변 중 무엇을 반환하는지 확인합니다.</p></div>
-      <div><h3>고객센터 · 상담 연결 기준</h3><p>담당 채널과 운영시간, 연결이 필요한 문의 유형 및 상담원에게 전달할 항목을 정합니다.</p></div>
+      <div><h3>고객센터 · 상담 연결 기준</h3><p>국내 문의 채널과 운영시간을 정하고 제휴 매장·취급 제품 목록을 받을 수 있는지 확인합니다.</p></div>
     </div>
   </section>
 
   <footer>
     <p>HTML 데모는 사전 구성한 응답으로 동작합니다. 본사 조회, 실시간 가격, 상담원 연결은 운영 설계 단계입니다.</p>
+    <a href="https://www.pro-beauty-hub.co.kr/brands/schwarzkopf-professional.html">슈바츠코프 프로페셔널 국내 브랜드</a>
     <a href="https://kakaobusiness.gitbook.io/main/tool/chatbot/skill_guide/answer_json_format">카카오 챗봇 응답 형식</a>
   </footer>
 </main>

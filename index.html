@@ -349,6 +349,8 @@ h2 { font-size: var(--section); line-height: 1.4; letter-spacing: -.4px; }
       <nav aria-label="시연 시나리오" class="scenario-nav">
         <button type="button" data-action="recommend" class="scenario-button"><span><strong>제품 찾기</strong><small>모발 고민에 따른 제품 추천</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
         <button type="button" data-action="catalog" class="scenario-button"><span><strong>전체 제품</strong><small>제품 카드와 두 제품 비교</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
+        <button type="button" data-action="homecare" class="scenario-button"><span><strong>시술 후 홈케어</strong><small>탈색·염색 후 집에서 관리하기</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
+        <button type="button" data-action="salon" class="scenario-button"><span><strong>살롱 찾기</strong><small>원하는 제품과 지역으로 검색</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
         <button type="button" data-action="price" class="scenario-button"><span><strong>가격 문의</strong><small>선택한 제품의 판매가 안내</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
         <button type="button" data-action="consult" class="scenario-button"><span><strong>상담 문의</strong><small>대화에서 문의 내용 정리</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
       </nav>
@@ -383,7 +385,6 @@ const PRODUCTS = [
     "hairType": "손상된 모발",
     "capacity": "250 ml",
     "image": "data:image/webp;base64,UklGRhgVAABXRUJQVlA4IAwVAADwvQCdASoAA0ACPm02l0mkIqKhINQIoIANiWlu7l/fgHeA5//l/G3/YCaUF/NsT+8HlR8fu+dFJnuwTrnzA4Bv9767v8J6S/lr+tXzG/t96un/Q9UXoAf3f0o/Vt/Zj2E/2m9Z//y/t18MP9//4n7ge1R///YA35Zl/+58O/Jt8J9wOa5E771/MPo14H/Af5p0T8An128BX/A9C/sH/zemT/meIF9b/3P7I/Af/Of8P6Qmhr9n34ISxQBblXtFO6Nyr2indG5V7RTujcq9op3RuVe0U7o3KvaKd0blXtFO6Nyr2indG5V7RTujcq9op3RuVe0U7o3KvaKd0blXtFO6Nyr2indG5V7RTujcq9op3RuVe0U7o3KmgpNlF4yUxuVe0U7o3KvaKd0blXtFO6Nyr2dJ0xRivfBqPZQu7tQd0g+j3/EnS1sOsWDNhQC3KvaKd0blXtFO6Nyr2inRUBMBSk4DFiYGI7Y4IooejGZGXXRuVe0U7o3KvaKd0blXtEcBiwpaS03dlrunZlOVop3RuVe0U7o3KvaKd0blXtEnDEID56qfNTfwpvP2GCCLc3eAHpYkEa+LZl2indG5V7RTujcq9op3RuVe0RoLtt2GqHzpHGvCHOEo59EeoBblXtFO6Nyr2indG5V7RTuCpNv+5YgyB1H5F7xd9Kn+J70RtcQZ1rmxMjLro3KvaKd0blXtFO6NyrrtCDgqYXpFBI/ElkByQSpkZddG5V7RTujcq9op3RuVetGSgHeC1EwpJu77zJEMR8y6H2I1HnD4MpxQtfa7E8a5fQ7Iy66Nyr2indG5V7RTujcq9aORN6BbfLjPuwN+5VE9jgC3KvaKd0blXtFO6Nyr2inRr4mQopuG3XVvKvaKd0blXtFO6Nyr2indG27gr/rooJD9y2iZgTwLC2RTs3pO4HQvJZx43KvaKd0blXtFO6Nyr2indBywEHWufJF3Bim+js4cji2t0QOR33RuVe0U7o3KvaKd0blXtFO4MFpXgPxB3CPYw1jeeX4M7cHF5WY/9YxGiL/kbggy0AQ3UNIGohQC3KvaKd0blXtFO6Nyr2ilUW3g5tZZazbV7RTujcq9op3RuVe0U7o3JHxaxpHhvKM1bzWpPwlA71Q1yMyMuujcq9op3RuVe0U7o3KuuumSCpLMjwXsk1/xmawsRG0ANaa6kQ8VWP+iuMXyBgjxMjLro3KvaKd0blXtFO6NyTkLETlwdmVQMsrM1aEfa0XlaPXFtWY4Rbhp6SLCm6KOmU2FALcq9op3RuVe0U7o3Ko4X8e7DpkYIVGemyL+edXIWNHf95OpWVxzteRpS4p3RuVe0U7o3KvaKd0blXs+vlxT1UmMN6O+l8n5Mdytru9IE62NV2wp7kNWn3mVxMjLro3KvaKd0blXtFO6OBcexUYpwF05D0lALcq9op3RuVe0U7o3KvaK3OOnLJvuNjCDO3fMt3EjVn01ng3EXOb7nPxTYUAtyr2indG5V7RTujcsnjlwhHoyAqEUvMJbFGazJyRy1sPr6SIIX69q9op3RuVe0U7o3KvaKd0bn0ak30vrQqCyJeBoql9DgDag2A5XybnKEVuVe0U7o3KvaKd0blXtFPAdXAVDAmchvxjjFH2VaTbR+IjbeHJep1ztyr2indG5V7RTujcq9op3RwLn1qfJbJeaLYHGftFO6Nyr2indG5V7RTujclKb92tYjRbpRSX5iBuJb226/tjdWD/+2nywgFJAqUVqNaEFindG5V7RTopkekGa/7XpWUX/a9Kyi/7XpWUX/a9Kyi/7XoplhVRahPCIWaPp8OwhondckQWJ0oUK7e50ObZkxxNev+16VlF/2vSsov+16VlF/2vSsov/V7CgFuVe0U7oSuIPtIUOt8fH1AeCApa+6ugnJX6G80aJkLJCKkYGEtimwoBblXtFO6Nyr2indG5V7NpJKhW80lMutE0f0OaCBM/avaKd0blXtFO6Nyr2indG5V2LW1ekxX66Nyr2indG5V7RTujcq9op3RuVe0U7o3KvaKd0bkgAAP7/pS7/uqsRq73//C3ZTzWrIAAAAAAAAAApauqyuA6J569Nlu6MCDrIDsYYZBJuQtgGxzcEA8EscgFOpOb/EH9oZZmXarrMpwkoq/2GfAPOhWN31N4iBbu4qyapC+imZ5sGGBSbhri+uI9WvFifgJFWAhDa8UX1X/k+Kmw63wx5I0X3oawn3oAMyLZb9elriN9sNWdmE9ARMXv7zcjIzM/6IAcI2tmh6jY4nAhYTYKQba6Rxb0/ndFdEoAAKqnjnnJ1TVkTFaXRuK3Jbhh4E6K8x+jOhwab7Xp8dliYJM6/VVRn/43np9xyroXepZ2Rbn/9lF1rNCXka2hMO+mNMWUysKJ6GhbK+5VcQRusFUWa/7ipuJt/5OSEoRg431ibfMrrtvrXVncvaePh4FLgma3xgU8T8J0cjxFLZHrqqER5VqbFCoeYbyNtbh2sZV4ohb86BcnHK5V3VhzJnfFRpQABimr0T+2Sn95z6Cak60KbMHlZ50lo/SPTcMlIrYhh+SNnHpIlygmn3uwMK98DUxhKNPpHn10hruN6yZLOl9E19d4RUOff6pWB0vwM7PkY9Rm+DueMZO8i6ysmgINz9o+P5oSuoqwk0Lu2AfPM5KPgR52fP63hNx8vRQAbnTDDx3J2Ru391v5j8a10F3dsCM8lqKPP1qtA+2yL3Oh98ttgySjdOFZvAVNOe2oUKJ0dXtkc4Yrkyw3t+SFYMGqwpDz3bhI4vw751M7qKVPlT0e2wCa/hFElOt60e8OcjxyuMO3l9PLk0JvvqDgRvR3qgkNP9/76E4kWHabzY2swDL/RspcOn24dbj0aLUePBgg4NMT6hLVs051hUSSDBpUH/nyzH3oW9MEtZwW3l7JYv6dygugrP/8nojgYlMofW/+tk6gVF+tJm2PezPStnKyzwvOmeU1VEXUbmrQR72j3+1+99rTjAUBwZ1pmiGXSTwGGvI6KYt3QZo1azSKl7xJF8S2otdT2QNmy5g8JsC/r3+Ty0PpNgGLr/yz39G5maXHe24Kj9R3Q/fMwN+yNzs9vSYjDQEbS21O+kAsx5XVr8/THGABxU/Y15ydODCU4mOTWYjxjQPocT10ATxa/RNihfngEJ+hdtA6u/vcV7YDsT9rUOiOMKXNlhgBKgU4LziWxQk8w3yGof/Kkz4AAz0fwxCPgFtGMoVmLY08f7HjDtlpa6Q5PBctIAalqlyRodm1+xKsoJ1sPK/5zNF9iriOAmfW11G1PuShGCuv3K7jwxomc4n4r7OXcjSGAvOqk7DITa9Z5Y06Zqu0sXK2RCQzU8O8cwgX8rI/GO+KDvTt4Va/2029YUrWWuPOTuAOXda/m5rvoFktikgAoS+sBsQlytaXTogcQzg/kpk2aB2NMHNu2ybIWPcINBxTQybtWaPtJcA/9HbPX0fosK+KGBmgAfVHrqgXs1c8g0EfdjJQ1iHc3Ok9FTAlvZLqEOKK2ioKoP33lTPLbL1SfZtiB1cYa7RV6LKc5aZY+bY66uV4IW4w3NUsUPJtjMfK3ZfcfhwiU2yvKJIFkTqUgpAxRrPZkjkis0zaUwA/dNraAeSUuHlcMhvV6VGT4Nf1+8t0Q+mIs2wcURJLu1uPsfnjTvaztSEBzrAoxwAsZNM1C9Zm4ZTHfGk9FhVfy+OFvwUC95lm/bBDx+UopPod4Afz2A7hx6fOgkV75qx5ASWuQ1SxrKALxva6hWqBgKiGzXKp6/HqYpbnaP0x9+jqNLojcKY1pWHS8bUZ6CVF8zRfO8wu0T6KepFzsf3oALJOUdBLWzsxNV8EThKx/IHRO1OVlhYj5sSNgL6K2HdVTzIIQhmirulXdVrCIADflAArezDqrxNQnc3NsTBmOJD/oIfRqKyGNV71b48vRYwCXO+Ua6BU2yzbNGFzNQXTlgiI4n45bbtHbRD88Htxq7dubJAbRJmoSUPmODwyYngpdIRhVz3xmo5qHqx3nwFkJrYAC64WnXZW4db8C3wB9lAN+bBZ93V+2kgBaNZtMSvYwBELUiC1cB14cxVYjHa01eG3EUEFD7+LWmSTUI1za9jh1Nyop+l679VY93qqjaZzEptLYQwQXH/kwk0/knMGbUNOC57WKp3JqYF2eA0rI5VLIAFovnG4HdvRzTyMRh8EC0JCZFSRTnON5uwACKMyF8+k59yNRa64MUtMYzwxA/s07XAC3rzUj8Zpm5UyimBpn7Gyp0/ZiZkGNm8a/E9s6FtXGccM4CLdLQYVgIFcrcXtd1ryOK6W13swCwcKScC/cZDyolDFiqbyoP/gqFV6XoFDAxqRlfXVsTXXfpjVsFEFTdHxj6g+7Mx2+hqTc5gGY+5HLccPTbTbCoe/8yImqkhwLeer3NfIW/Mi7FPrn6mejOoJglh6hiEr+5szSaIlDMSaJZQrxzNOaFDjjfFOqary4NqhuqHuVM9Ix/eVPgrxS4OGqoqSTbewxQr0sa7KNFjh9NIy+FtUJUKnHgLINZPTT39vOt6j0yGBx5OT+GQ2tqD0YOUs/zKLvNmjHx7XMzDuHeHAhB9PlueWGfoAl5n7WsGaghVarAOJbd4Lb43EjJ5+gxi3U8jCXq/+KUwfW89ynBkoUEmPbr59Zh+V2fVQXWoOIuNA+BpZMoo9ktac/eLE9ibulNAgGnS4XzkE+1m0P9m7WbWJC6TzOeB3x1KUpTZpxnlreP+bNsL9X9qcd885Gj1x7n+C5zimbmViSttTskVKYCv9s0h35pXav86Ot3elx0ECnb8dGeGPToQW9Noi208dFAEXfMs0N2qpDa4/BZt15jnx77oF02wq3L4Gn7cBCaH7iSyl2X/FG8elIIRG3N65XTKgquYOIr0HMNFkN7ZI9aj7bIURvfvJZ4mNj7/XCu6zO/p5qbiNeuJhYlUuNCnYfS4t2E5IEwYpMAYC33qdtv6smHggdGoH44RskrrVPfGg2ZKxsJ8wFK44RB/dB6Q2K10aVHnnaNV+RcAG+7G1tASqd57dfBX5+eXukmTZdaybTNQIMoHqvP0+y64hSOpZMClTvgz3B4HVmxr3SjwPPFcHBviD4l88ojwhpR4NjJfXcg3Zmeq6vqDy5JB+owGXXnz5mDuw40c69A3xuZ4Ta1V4CbFZ82BQRUZ475RW8NcWdv26Pt9SAk2zSrCqibzEik7FXiSVYeFZ6qQL/4D/hV5Hk5aGTrmoA/chlv9iq8f7rk5jhR5aizbQJwhfFUdHkNe5ca9oeTNHJ+kIAaNgQO9CFb43QF0+Z9SXRyqgCKoAjZaUnrTBw8tC05r6bYmBCwcUrCaLFwCO85YiptMyvjKVuuw6hQrAviVnEJJPHxIHi154KhRDNnFRoQXarmTxQYcIQIKiFrYjfkaxqJVvM88QC4ACaMKyGuLv/TRTujrdNw/f6XHpD4pfX6p0K4yyvN8ryDVu4WfCF6dF+pqEKQW7epEnxsiUk57uwj9cK2qGMqMiX3/Jt0sJ4tzQUnlPCOXk+fHx/TH/l9zinAV5oaro2cJKFHNuHo155KVKBuh3RU2v+/+95mT/LvuaqImdMt5YkYfLlQv1Z512yzMmFGwW56bUwKOryjRBBFpIH/oNb1OMxkOzxLNVprzydiZdQNg/Y+R6EIWcOZXayY41nJ27IfZYeqNJRzwFIKqgA2ckf4ziW5zekvKta/NHr8EjUAmwFfxwyeOVu1nBLdJWn47fgDOYEwkBOD/gAT6zWYuR8r1tE2ISvLM5CQmSZNWj7MKbrIF8xgZkq+bdikc8BV+AIS3Rmh9XzZeGB/mZ/IvfbmIw/T0xQKm8Nqlpx/0eonHtvvLbCC9spu6fLhLUJQTU04wWPMGqhtg8sP/4iTDRO3uyTtDEEdlahvuwhDsbXbty6qr8cEyodiljNq1oZZEjslWP6LYu7nuXcJM5ZRbr952MoH3bHVM/GYvYqEz0MMhyCQ71pOEBHP5ZPtAuseRbZPxiGbr4qO7Lxqnq7CYmh4sCkTG5bFBsAMHIW65oBOIcQWxmmxhoLGkp2ETBYv47qt65rH02mPgnbsDin3FntC3M1mQfjMsdi1CoXWOIA4Vtkf2izDxwfJ5Of//FDJIZ1dEGngkevdBx5uhpUZPlFLU9E2c3F29oxB8riG7zbBKNyit96LUQ1YYmNQEPSR2RXLvat+Aiw5DQ8udmA44kINF9AGj7t8rd/GHXq40G/vLW6ISS5WsBFCl5iZoh8wC0JhMbnlEwQy9S7COJaiftB9dl+W/U74/ZjkA7UwAtrKRaKDgNiYkN04TGK+ru01sNDq6+6MBOzTCCzGlIfzpcfWkmUMLJZhHGCr6n++RcRkMsDmv4V++xWTB4km2ZtdJlzQ1anS9Mm8j+VQ4JUipBsBH7/3lIjr/CMs7op1qOAZB83gCM1azmBGKt6CZ87j+ggiDOUBiGsmjpFXwCFmgVtTMoJ9QOKe4ACPAWMAWfJ8nzZ0MC6RSyRgp2iWJ7hlXVuRa7n9XXf8HagoFbHZKsemZbIi2HkPZgGSrfYOGjRY3KRUDIVrmGWIQL+431nAnHSILGjLm+hep9lunVq/QIyWHYuboWEj+N6yf3+7+KpuyVDlfrJvTDME+jmxE4XkAYJ3fMm9GohGsU5/sxdiLYWuqN6NvAUsXkICzIGxjlAnuJpWwOOd73XDIuFUNqwAuL9YzXiCXq7i5qfYaFTFjSZWG0cV6WXgemym23NXALkojkIABRzZPYrTEXtWDUP1Sw6TkR4CBLTgvZk+peU4/HEzphOdJ+E/csjXDDbQvpkDu/kJKnO4WzDP/rrIQ10siCgOlQLa9RSva125aWboG91c0imUr16g6iuJXaERuEMb/3h82V+eq5T/i3xb8L+VHJpmt57BRAHUPQCebJ3ybkBd+RnRkjNS87kk5cKEXlMmdplph+yvuACNz2Owu3jc4a+yL38pqsCAZWWgNWsyT9r83hMYa06ixFNzACAUA5/DJVMds6mWlDI0HMtmzU0Awl5GTLXdX/Tm+R5n+EMsfZmy9r+nqh++dzNgBQ9Ezb8WPiODufYpDVAwayQGnNtCvyr5UsRpjsGm/Ha5dpHYpIrlvsDYrJP+C1IVtMgv3pHjZzjKlHk09p5Y7AI7+Uvh/gp0URBiAd8AAEYOnhHz+JN1FLbc9DzXdYAVaxzeiAAAAAAAAA=",
-    "source": "https://www.schwarzkopf-professional.com/gb/en/care/bonacure/repair-rescue/shampoo.html",
     "keyword": "repair",
     "tag": "REPAIR",
     "summary": "손상된 모발을 위한 리페어 케어 샴푸.",
@@ -400,7 +401,6 @@ const PRODUCTS = [
     "hairType": "일반·건조 모발 및 웨이브 모발",
     "capacity": "250 ml",
     "image": "data:image/webp;base64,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",
-    "source": "https://www.schwarzkopf-professional.com/gb/en/care/bonacure/moisture-kick/shampoo.html",
     "keyword": "moisture",
     "tag": "MOISTURE",
     "summary": "일반·건조 모발과 웨이브 모발을 위한 수분 케어 샴푸.",
@@ -417,7 +417,6 @@ const PRODUCTS = [
     "hairType": "염색 모발",
     "capacity": "250 ml",
     "image": "data:image/webp;base64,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",
-    "source": "https://www.schwarzkopf-professional.com/gb/en/care/bonacure/color-freeze/shampoo.html",
     "keyword": "color",
     "tag": "COLOUR",
     "summary": "염색 모발의 컬러 관리를 위한 샴푸.",
@@ -434,14 +433,39 @@ const thread = document.querySelector('#thread');
 const quick = document.querySelector('#quick-replies');
 const input = document.querySelector('#message-input');
 const timeFormat = new Intl.DateTimeFormat('ko-KR', { hour: '2-digit', minute: '2-digit' });
-const state = { product: null, firstProduct: null, concern: null, awaiting: null, consultKind: null };
+const state = { product: null, firstProduct: null, concern: null, awaiting: null, consultKind: null, salonProduct: null };
 const mainMenu = [
   ['제품 찾기', 'recommend'],
+  ['시술 후 홈케어', 'homecare'],
+  ['살롱 찾기', 'salon'],
   ['전체 제품', 'catalog'],
   ['가격 문의', 'price'],
   ['상담 문의', 'consult'],
 ];
 const consultKinds = ['제품 선택', '가격·구매', '사용 후 불편'];
+const koreanBrand = 'https://www.pro-beauty-hub.co.kr/brands/schwarzkopf-professional.html';
+const koreanSupport = 'https://www.pro-beauty-hub.co.kr/meta/contact-us.html';
+const homecareChoices = [
+  ['탈색 후 손상', 'homecare-plan', 'repair'],
+  ['염색 후 컬러 관리', 'homecare-plan', 'color'],
+  ['건조·푸석함', 'homecare-plan', 'moisture'],
+];
+const homecareRoutines = {
+  repair: [
+    '리페어 레스큐+ 샴푸로 세정하고 헹궈요.',
+    '컨디셔너 또는 트리트먼트로 모발을 관리하고 헹궈요.',
+    '필요하면 헹구지 않는 스프레이 컨디셔너로 마무리해요.',
+  ],
+  color: [
+    '컬러 프리즈 샴푸로 세정하고 헹궈요.',
+    '염색 모발용 컨디셔너 또는 트리트먼트로 관리해요.',
+  ],
+  moisture: [
+    '모이스처 킥 샴푸로 세정하고 헹궈요.',
+    '트리트먼트를 사용한 뒤 헹궈요.',
+    '필요하면 헹구지 않는 스프레이 컨디셔너를 사용해요.',
+  ],
+};
 const byId = id => PRODUCTS.find(product => product.id === id);
 const capacity = product => product.capacity.replace(' ', '\u00a0');
 
@@ -493,31 +517,43 @@ function picture(product, className) {
   return img;
 }
 
-function productCard(product, purpose = 'browse') {
-  const card = element('article', 'product-card');
-  const photo = element('div', 'product-photo');
-  photo.append(picture(product));
-  const copy = element('div', 'product-copy');
-  const description = purpose === 'detail'
-    ? product.hairType + '\n' + product.summary + '\n' + capacity(product) + ' (사진 기준)'
-    : product.hairType + ' · ' + capacity(product);
-  copy.append(element('h3', '', product.name), element('p', '', description));
+function webLink(label, url) {
+  const link = element('a', '', label);
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
 
-  const actions = element('div', 'card-actions');
-  if (purpose === 'detail') {
-    const link = element('a', '', '공식 제품 정보');
-    link.href = product.source;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    actions.append(actionButton(['사용법', 'usage', product.id], '', product.shortName + ' 사용법'), link);
-  } else {
-    actions.append(actionButton(['제품 상세', 'detail', product.id], '', product.shortName + ' 상세'));
-    if (purpose === 'browse') {
-      actions.append(actionButton(['비교에 담기', 'pick', product.id], '', product.shortName + ' 비교에 담기'));
-    }
+function responseCard(title, description, buttons, product) {
+  const card = element('article', 'product-card');
+  if (product) {
+    const photo = element('div', 'product-photo');
+    photo.append(picture(product));
+    card.append(photo);
   }
-  card.append(photo, copy, actions);
+  const copy = element('div', 'product-copy');
+  copy.append(element('h3', '', title), element('p', '', description));
+  const actions = element('div', 'card-actions');
+  actions.append(...buttons);
+  card.append(copy, actions);
   return card;
+}
+
+function productCard(product, purpose = 'browse') {
+  if (purpose === 'detail') {
+    const description = product.hairType + '\n' + product.summary + '\n' + capacity(product) + ' (사진 기준)';
+    return responseCard(product.name, description, [
+      actionButton(['사용법', 'usage', product.id], '', product.shortName + ' 사용법'),
+      webLink('국내 브랜드', koreanBrand),
+    ], product);
+  }
+
+  const buttons = [actionButton(['제품 상세', 'detail', product.id], '', product.shortName + ' 상세')];
+  if (purpose === 'browse') {
+    buttons.push(actionButton(['비교에 담기', 'pick', product.id], '', product.shortName + ' 비교에 담기'));
+  }
+  return responseCard(product.name, product.hairType + ' · ' + capacity(product), buttons, product);
 }
 
 function carousel(products, purpose) {
@@ -530,10 +566,10 @@ function carousel(products, purpose) {
 }
 
 function reset() {
-  Object.assign(state, { product: null, firstProduct: null, concern: null, awaiting: null, consultKind: null });
+  Object.assign(state, { product: null, firstProduct: null, concern: null, awaiting: null, consultKind: null, salonProduct: null });
   input.value = '';
   thread.replaceChildren();
-  addMessage('안녕하세요. 슈바츠코프 프로페셔널입니다.\n모발 고민에 맞는 제품과 사용법을 안내해 드려요.');
+  addMessage('안녕하세요. 슈바츠코프 프로페셔널입니다.\n모발 고민에 맞는 제품, 시술 후 홈케어, 살롱 검색을 도와드려요.');
   carousel(PRODUCTS);
   choices();
 }
@@ -575,6 +611,7 @@ function showRecommendation(colour) {
   choices([
     ['이 제품 사용법', 'usage', product.id],
     ['이 제품 가격', 'price', product.id],
+    ['함께 쓰는 제품', 'homecare-plan', product.id],
     ['전체 제품', 'catalog'],
   ]);
 }
@@ -607,7 +644,7 @@ function showDetail(id) {
   const product = byId(id);
   state.product = id;
   addMessage(productCard(product, 'detail'));
-  choices([['가격 문의', 'price', id], ['전체 제품', 'catalog']]);
+  choices([['가격 문의', 'price', id], ['시술 후 홈케어', 'homecare-plan', id], ['살롱 찾기', 'salon', id], ['전체 제품', 'catalog']]);
 }
 
 function usage(id) {
@@ -632,6 +669,63 @@ function price(id) {
   state.product = id;
   addMessage(product.name + ' ' + capacity(product) + '의 국내 판매가는 판매처에 확인이 필요해요.');
   choices([['제품 상세', 'detail', id], ['가격·구매 상담', 'consult-kind', '가격·구매'], ['전체 제품', 'catalog']]);
+}
+
+function showHomecareMenu() {
+  state.awaiting = 'homecare';
+  addMessage('시술 후 어떤 관리가 필요하세요? 가장 가까운 항목을 골라주세요.');
+  choices([...homecareChoices, ['처음 메뉴', 'home']]);
+}
+
+function homecareFocus(value) {
+  if (/탈색|손상|끊어/.test(value)) return 'repair';
+  if (/염색|컬러|색 빠/.test(value)) return 'color';
+  if (/건조|푸석|수분/.test(value)) return 'moisture';
+  return null;
+}
+
+function showHomecarePlan(id) {
+  const product = byId(id);
+  state.product = product.id;
+  const steps = homecareRoutines[id].map((step, i) => (i + 1) + '. ' + step).join('\n');
+  addMessage(responseCard(product.shortName + ' 홈케어', steps
+    + '\n\n시술 직후에는 담당 디자이너의 안내를 우선해 주세요. 사용 전 제품 라벨을 확인해 주세요.', [
+    actionButton(['샴푸 상세', 'detail', id], '', product.shortName + ' 샴푸 상세'),
+    webLink('국내 브랜드', koreanBrand),
+  ]));
+  choices([['살롱 찾기', 'salon', id], ['다른 홈케어', 'homecare'], ['처음 메뉴', 'home']]);
+}
+
+function startSalon(id) {
+  if (byId(id)) return chooseSalonRegion(id);
+  addMessage('살롱에서 써보고 싶은 제품을 골라주세요.');
+  choices([...PRODUCTS.map(product => [product.shortName, 'salon-product', product.id]),
+    ['제품 미정', 'salon-product'], ['처음 메뉴', 'home']]);
+}
+
+function chooseSalonRegion(id) {
+  state.salonProduct = byId(id)?.id ?? null;
+  askSalonRegion();
+}
+
+function askSalonRegion() {
+  state.awaiting = 'salon-region';
+  addMessage('어느 지역의 살롱을 찾으세요? 아래에서 고르거나 ‘분당’, ‘서울 마포구’ 같은 지역명만 적어주세요.');
+  choices(['서울', '경기', '인천', '부산', '대구'].map(region => [region, 'salon-results', region])
+    .concat([['처음 메뉴', 'home']]));
+}
+
+function showSalonSearch(region) {
+  const product = byId(state.salonProduct);
+  const query = encodeURIComponent(region + ' 슈바츠코프 미용실');
+  const whatToConfirm = product ? product.name + ' 사용 여부' : '원하는 제품의 사용 여부';
+  addMessage(responseCard(region + ' 살롱 검색',
+    '카카오맵에서 주변 후보를 찾아보세요. 제휴 살롱이나 제품 사용이 확인된 목록은 아니므로, 방문 전 매장에 '
+    + whatToConfirm + '를 확인해 주세요.', [
+      webLink('카카오맵 검색', 'https://map.kakao.com/link/search/' + query),
+      webLink('국내 문의하기', koreanSupport),
+    ]));
+  choices([['다른 지역', 'salon-region'], ['다른 제품', 'salon'], ['처음 메뉴', 'home']]);
 }
 
 function consult() {
@@ -660,6 +754,12 @@ function runAction(action, id) {
     case 'concern': return askColour(id);
     case 'colour': return showRecommendation(id);
     case 'catalog': return catalog();
+    case 'homecare': return showHomecareMenu();
+    case 'homecare-plan': return showHomecarePlan(id);
+    case 'salon': return startSalon(id);
+    case 'salon-product': return chooseSalonRegion(id);
+    case 'salon-region': return askSalonRegion();
+    case 'salon-results': return showSalonSearch(id);
     case 'pick': return pickProduct(id);
     case 'cancel-pick':
       state.firstProduct = null;
@@ -692,6 +792,18 @@ function handleInput(text) {
   const product = products[0];
   if (/환불|재고|배송|주문번호|미등록|등록되지|xyz/.test(lower)) return fallback();
   if (/처음|메뉴|안녕/.test(lower)) return runAction('home');
+  if (awaiting === 'salon-region') {
+    const region = value.replace(/[ \t]+/g, ' ');
+    if (/^[가-힣]{1,12}(?: [가-힣]{1,8}){0,2}$/.test(region)) return showSalonSearch(region);
+    return askSalonRegion();
+  }
+  if (/살롱\s*(찾기|검색)|(?:살롱|미용실).*(찾|있|근처|어디|취급)|(?:어디|근처|쓰는|사용하는).*(살롱|미용실)/.test(lower)) {
+    return startSalon(product?.id ?? (/그 제품|이 제품/.test(lower) ? state.product : null));
+  }
+  if (awaiting === 'homecare' || /홈\s*케어|집에서.*관리|함께 쓰는 제품/.test(lower)) {
+    const id = product?.id ?? homecareFocus(lower) ?? (/그 제품|이 제품|함께 쓰는 제품/.test(lower) ? state.product : null);
+    return id ? showHomecarePlan(id) : showHomecareMenu();
+  }
   if (/비교/.test(lower)) {
     if (/취소/.test(lower)) return runAction('cancel-pick');
     if (products.length === 2) {
