@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>헨켈 헤어케어 카카오챗봇 시나리오 제안</title>
+<meta name="description" content="제품 추천, 비교, 가격 안내와 상담 연결까지, 헨켈 헤어케어 챗봇의 고객 응대 시나리오 제안">
+<style>
+  :root {
+    --canvas:#f3f5f6; --paper:#fff; --ink:#1d232b; --muted:#58636d;
+    --line:#dce1e5; --strong-line:#bac6cf; --soft:#edf1f4; --blue:#254c6a;
+    --red:#b71f37; --red-soft:#fff2f4; --green:#1f5e4e; --green-soft:#eaf4ef;
+    --amber:#694613; --amber-soft:#fbf1df; --radius:8px;
+    font-family:"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+    color:var(--ink); background:var(--canvas); line-height:1.6;
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  * { box-sizing:border-box; }
+  body,h1,h2,h3,p,figure,ol,ul { margin:0; }
+  a { color:var(--blue); text-underline-offset:3px; }
+  :focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+  .wrap { width:min(1160px,calc(100% - 64px)); margin-inline:auto; }
+  .top { background:var(--paper); border-bottom:1px solid var(--line); }
+  .top .wrap { min-height:63px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:14px; font-size:14px; font-weight:700; }
+  .wordmark { color:var(--red); border:2px solid; border-radius:50%; font-size:24px; line-height:1.24; letter-spacing:-1.2px; padding:0 8px 1px; }
+  .launch { display:inline-flex; gap:8px; align-items:center; text-decoration:none; font-size:13px; font-weight:700; padding:8px 12px; border:1px solid var(--line); border-radius:6px; }
+  .launch:hover { background:var(--soft); }
+  .sr-note { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .hero { padding-block:29px 21px; }
+  .label { font-size:13px; color:var(--red); font-weight:700; }
+  h1 { font-size:clamp(28px,4vw,44px); line-height:1.26; letter-spacing:-.045em; margin:4px 0 8px; }
+  .hero p:last-child { font-size:15px; color:var(--muted); }
+  .panel { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); }
+  .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px 20px; }
+  h2 { font-size:20px; line-height:1.35; letter-spacing:-.025em; }
+  .section-head p { color:var(--muted); font-size:13px; }
+  .flow { padding:16px 20px 12px; margin-bottom:21px; }
+  .flow figure { margin-top:8px; }
+  .diagram { display:block; width:100%; }
+  .route { fill:none; stroke:var(--muted); stroke-width:1.5; marker-end:url(#scenario-arrow); }
+  .route-secondary { stroke-dasharray:5 4; }
+  .diagram .node { fill:var(--paper); stroke:var(--strong-line); stroke-width:1.2; }
+  .diagram .question { fill:var(--soft); stroke:var(--muted); }
+  .diagram .answer { fill:var(--red-soft); stroke:var(--red); }
+  .diagram .title { fill:var(--ink); font-size:17px; font-weight:700; }
+  .diagram .note { fill:var(--muted); font-size:13px; }
+  .diagram .branch-label { fill:var(--muted); font-size:12px; font-weight:700; }
+  .mobile-flow { display:none; }
+  .scenario-section { margin-bottom:24px; }
+  .scenario-section > .section-head { margin-bottom:9px; }
+  .board { overflow:hidden; }
+  .columns { display:grid; grid-template-columns:1fr 1.25fr 1.65fr 116px; align-items:center; gap:12px; padding-inline:16px; }
+  .column-head { padding-block:8px; background:var(--soft); color:var(--muted); font-size:12px; font-weight:700; }
+  details + details, .column-head + details { border-top:1px solid var(--line); }
+  summary { cursor:pointer; }
+  summary::-webkit-details-marker { display:none; }
+  summary::marker { content:""; }
+  summary.columns { padding-block:9px; min-height:47px; }
+  summary:hover, details[open] summary { background:var(--soft); }
+  summary:focus-visible { outline-offset:-3px; }
+  .case { font-size:14px; font-weight:700; line-height:1.4; display:flex; align-items:center; gap:7px; }
+  .case::before { content:""; flex:none; width:7px; height:7px; border-right:1.5px solid var(--muted); border-bottom:1.5px solid var(--muted); transform:rotate(-45deg); margin-inline:1px 2px; }
+  details[open] .case::before { transform:rotate(45deg); }
+  .ask,.route-copy { font-size:13px; color:var(--muted); }
+  .status { justify-self:start; white-space:nowrap; background:var(--green-soft); color:var(--green); padding:2px 7px; font-size:11px; font-weight:700; border:1px solid transparent; border-radius:4px; }
+  .sample { background:var(--amber-soft); color:var(--amber); }
+  .detail { display:grid; grid-template-columns:1.4fr 1fr; gap:20px; padding:14px 24px 16px; }
+  .detail h3,.handoff h3 { font-size:14px; font-weight:700; margin-bottom:4px; }
+  .detail p,.handoff p { font-size:13px; color:var(--muted); }
+  .detail p + p { margin-top:5px; }
+  .detail strong { color:var(--ink); }
+  .condition { border-left:2px solid var(--line); padding-left:14px; }
+  .handoff { padding:16px 20px; }
+  .handoff-grid { display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:18px; margin-top:12px; }
+  .handoff-grid > div + div { border-left:1px solid var(--line); padding-left:18px; }
+  footer { padding:14px 0 22px; color:var(--muted); font-size:12px; }
+  footer a { display:inline-block; margin-right:14px; }
+  @media (max-width:970px) {
+    .wrap { width:calc(100% - 40px); }
+    .columns { grid-template-columns:.95fr 1fr 1.26fr 98px; gap:10px; padding-inline:14px; }
+  }
+  @media (max-width:800px) {
+    .diagram { display:none; }
+    .mobile-flow { display:grid; gap:8px; list-style:none; padding:0; font-size:14px; }
+    .mobile-flow li { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:8px 12px; }
+    .mobile-flow span { display:block; color:var(--muted); font-size:13px; }
+    .mobile-flow .decision { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:0; border:0; background:none; }
+    .decision > div { padding:8px 12px; border:1px solid var(--line); border-radius:6px; }
+    .decision > div:first-child { border-color:var(--red); background:var(--red-soft); }
+  }
+  @media (max-width:630px) {
+    .wrap { width:calc(100% - 28px); }
+    .top .wrap { min-height:56px; gap:8px; }
+    .brand { font-size:12px; gap:7px; }
+    .wordmark { font-size:20px; padding-inline:6px; }
+    .launch { font-size:12px; padding:6px 8px; white-space:nowrap; }
+    .hero { padding-block:20px 16px; }
+    .hero p:last-child { font-size:14px; }
+    .section-head { flex-wrap:wrap; }
+    .flow,.handoff { padding:14px; }
+    .columns { grid-template-columns:1fr auto; gap:3px 10px; }
+    .column-head { display:none; }
+    summary.columns { padding-block:11px; }
+    .case { grid-column:1; grid-row:1; }
+    .status { grid-column:2; grid-row:1; align-self:start; }
+    .ask,.route-copy { grid-column:1 / -1; padding-left:17px; }
+    .detail,.handoff-grid { grid-template-columns:1fr; gap:12px; }
+    .detail { padding-inline:16px; }
+    .condition { border-left:0; border-top:1px solid var(--line); padding:8px 0 0; }
+    .handoff-grid > div + div { border-left:0; border-top:1px solid var(--line); padding:8px 0 0; }
+  }
+  @media (min-width:801px) and (max-height:850px) {
+    .top .wrap { min-height:52px; }
+    .hero { padding-block:16px 14px; }
+    h1 { font-size:clamp(28px,3.3vw,38px); }
+    .flow { padding-block:10px 8px; margin-bottom:14px; }
+    .flow figure { margin-top:4px; }
+    .diagram { height:142px; }
+    summary.columns { min-height:39px; padding-block:6px; }
+  }
+  @media print {
+    :root { background:#fff; }
+    .wrap { width:100%; }
+    .launch { display:none; }
+    .flow,.handoff,details { break-inside:avoid; }
+    .diagram { display:block; }
+    .mobile-flow { display:none; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="wordmark">Henkel</span><span>헤어케어 카카오챗봇</span></div>
+    <a class="launch" href="https://cwhong-kr.github.io/henkel-kakao-demo/" target="_blank" rel="noopener">챗봇 체험 <span aria-hidden="true">↗</span><span class="sr-note"> (새 탭)</span></a>
+  </div>
+</header>
+<main class="wrap">
+  <header class="hero">
+    <p class="label">고객 미팅 제안안</p>
+    <h1>카카오톡 헤어케어 상담 시나리오</h1>
+    <p>모발 고민에 맞는 제품을 찾고, 사용법·가격을 확인하고, 필요할 때 상담을 요청하는 흐름입니다.</p>
+  </header>
+
+  <section class="flow panel" aria-labelledby="journey-title">
+    <div class="section-head">
+      <h2 id="journey-title">고객 상담 흐름</h2>
+      <p>운영 시 답변 가능한 범위는 승인된 제품·판매 정보에 따릅니다.</p>
+    </div>
+    <figure>
+      <svg class="diagram" viewBox="0 0 1120 176" role="img" aria-labelledby="scenario-flow-title scenario-flow-desc">
+        <title id="scenario-flow-title">카카오톡 고객 상담 흐름</title>
+        <desc id="scenario-flow-desc">고객이 카카오톡으로 질문하면 챗봇이 문의 유형을 파악하고, 확인된 정보가 있으면 답변하며 확인이 필요하면 추가 질문 또는 상담 경로를 안내합니다.</desc>
+        <defs>
+          <marker id="scenario-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto">
+            <path d="M0 0 8 4 0 8z" fill="var(--muted)"/>
+          </marker>
+        </defs>
+        <path class="route" d="M216 88 H272"/>
+        <path class="route" d="M480 88 H540"/>
+        <path class="route" d="M708 88 H736 Q744 88 744 80 V48 Q744 40 752 40 H848"/>
+        <path class="route route-secondary" d="M624 136 H848"/>
+        <text class="branch-label" x="796" y="30" text-anchor="middle">확인됨</text>
+        <text class="branch-label" x="771" y="126" text-anchor="middle">정보 부족</text>
+
+        <rect class="node" x="8" y="56" width="208" height="64" rx="22"/>
+        <text class="title" x="112" y="83" text-anchor="middle">카카오톡에서 문의</text>
+        <text class="note" x="112" y="104" text-anchor="middle">메뉴 선택 또는 직접 질문</text>
+        <rect class="node" x="272" y="56" width="208" height="64" rx="6"/>
+        <text class="title" x="376" y="83" text-anchor="middle">문의 유형 확인</text>
+        <text class="note" x="376" y="104" text-anchor="middle">제품·사용법·가격·상담</text>
+        <path class="node question" d="M624 40 L708 88 L624 136 L540 88 Z"/>
+        <text class="title" x="624" y="85" text-anchor="middle">답변할 정보가</text>
+        <text class="title" x="624" y="106" text-anchor="middle">있나요?</text>
+        <rect class="node answer" x="848" y="8" width="264" height="64" rx="6"/>
+        <text class="title" x="864" y="35">제품 정보 안내</text>
+        <text class="note" x="864" y="56">카드·말풍선으로 답변 및 다음 선택</text>
+        <rect class="node" x="848" y="104" width="264" height="64" rx="6"/>
+        <text class="title" x="864" y="131">추가 확인 또는 상담 안내</text>
+        <text class="note" x="864" y="152">제품명을 다시 묻거나 상담 경로 안내</text>
+      </svg>
+      <ol class="mobile-flow" aria-label="고객 상담 단계">
+        <li><strong>카카오톡에서 문의</strong><span>메뉴를 선택하거나 직접 질문합니다.</span></li>
+        <li><strong>문의 유형과 답변 가능 여부 확인</strong><span>제품·사용법·가격·상담 중 고객 문의를 파악합니다.</span></li>
+        <li class="decision">
+          <div><strong>정보 확인됨</strong><span>카드와 말풍선으로 답변합니다.</span></div>
+          <div><strong>정보 부족</strong><span>다시 묻거나 상담 경로를 안내합니다.</span></div>
+        </li>
+      </ol>
+    </figure>
+  </section>
+
+  <section class="scenario-section" aria-labelledby="scenario-title">
+    <div class="section-head">
+      <h2 id="scenario-title">문의 유형별 시나리오</h2>
+      <p>행을 펼치면 대화 예시와 운영 조건을 볼 수 있습니다.</p>
+    </div>
+    <div class="panel board">
+      <div class="columns column-head" aria-hidden="true"><span>문의 유형</span><span>고객 발화</span><span>챗봇 응답 흐름</span><span>현재 데모</span></div>
+
+      <details>
+        <summary class="columns"><span class="case">모발 고민별 추천</span><span class="ask">“탈색 후 머리가 푸석해요.”</span><span class="route-copy">모발 고민·시술 여부 확인 → 제품 카드 추천</span><span class="status">시연 가능</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 가장 신경 쓰이는 고민을 골라주세요.</p><p><strong>고객</strong> 건조·푸석함이요. 탈색했어요.</p><p><strong>챗봇</strong> 건조한 모발에는 모이스처 킥 샴푸를 살펴보세요. 제품 정보와 사용법을 확인할 수 있어요.</p></div>
+          <div class="condition"><h3>운영 조건</h3><p>추천 조건과 국내 취급 제품을 승인받습니다. 모발 고민을 기준으로 제품을 안내합니다.</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary class="columns"><span class="case">제품 상세·사용법</span><span class="ask">“그 제품은 어떻게 써요?”</span><span class="route-copy">직전에 본 제품 확인 → 사용법과 공식 자료 안내</span><span class="status">시연 가능</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 모이스처 킥 샴푸는 공식 자료에 1~2분 사용 후 헹구는 타입으로 안내돼요. 구매하신 제품의 라벨도 확인해 주세요.</p></div>
+          <div class="condition"><h3>운영 조건</h3><p>제품을 특정할 수 없으면 제품명을 다시 묻습니다. 국내 라벨과 본사 자료가 다른 경우 적용할 정보 기준을 정합니다.</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary class="columns"><span class="case">두 제품 비교</span><span class="ask">“리페어와 모이스처 킥이 어떻게 달라요?”</span><span class="route-copy">두 제품 선택 → 대상 모발·케어 목적 안내</span><span class="status">시연 가능</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 리페어 레스큐+는 손상된 모발용이고, 모이스처 킥은 일반·건조 모발과 웨이브 모발을 위한 수분 케어용이에요.</p><p>제품 카드의 <strong>비교에 담기</strong>와 빠른 답장으로 두 제품을 선택합니다.</p></div>
+          <div class="condition"><h3>운영 조건</h3><p>두 제품에 공통으로 확인된 항목만 비교합니다. 효과 우열이나 미확인 성능은 비교 항목에서 제외합니다.</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary class="columns"><span class="case">가격·구매처 문의</span><span class="ask">“250 ml 얼마예요? 어디서 사요?”</span><span class="route-copy">제품·용량 확인 → 판매 정보 안내 또는 확인 요청</span><span class="status sample">확인 안내 시연</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 리페어 레스큐+ 샴푸 250 ml의 국내 판매가는 판매처에 확인이 필요해요.</p></div>
+          <div class="condition"><h3>운영 조건</h3><p>확인된 국내 판매처와 가격이 제공될 때만 출처나 구매 링크를 안내합니다. 가격 제공 여부·기준일·판매 채널을 확인합니다.</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary class="columns"><span class="case">상담 요청·사용 후 불편</span><span class="ask">“사용 후 불편한데 어디에 문의하나요?”</span><span class="route-copy">문의 유형 확인 → 내용 정리 → 승인된 상담 경로</span><span class="status sample">초안 작성 시연</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 사용 후 불편 문의로 내용을 정리해 드릴게요. 데모에서는 입력한 내용이 화면에만 표시됩니다.</p></div>
+          <div class="condition"><h3>운영 조건</h3><p>사용 후 불편은 승인된 고객센터 절차로 안내합니다. 상담 채널, 운영시간, 상담원에게 전달할 항목을 정합니다.</p></div>
+        </div>
+      </details>
+
+      <details>
+        <summary class="columns"><span class="case">정보 없음·조회 실패</span><span class="ask">“목록에 없는 제품도 알려줘.”</span><span class="route-copy">제품명 재확인 → 답변이 어려우면 메뉴·상담 안내</span><span class="status sample">범위 밖 질문 시연</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 준비된 제품 정보에서 답을 찾기 어려워요. 제품명을 알려주시거나 아래 메뉴에서 선택해 주세요.</p></div>
+          <div class="condition"><h3>운영 조건</h3><p>정보가 없을 때와 서버 응답이 지연·실패했을 때의 안내를 구분합니다. 조회가 실패하면 확인되지 않은 답변 대신 재시도나 상담 경로를 제시합니다.</p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel handoff" aria-labelledby="meeting-title">
+    <div class="section-head"><h2 id="meeting-title">미팅에서 정할 사항</h2><p>1차 범위는 제품 추천·사용법·비교를 우선 제안합니다.</p></div>
+    <div class="handoff-grid">
+      <div><h3>국내 운영팀 · 제품과 판매 정보</h3><p>시연 제품의 국내 판매 여부, 한국어 제품명·공식 안내 문구, 가격·구매처 공개 범위를 정합니다.</p></div>
+      <div><h3>본사 API 담당 · 제공 데이터</h3><p>제품·가격의 제공 범위, 한국어 정보 유무, API가 자료와 완성 답변 중 무엇을 반환하는지 확인합니다.</p></div>
+      <div><h3>고객센터 · 상담 연결 기준</h3><p>담당 채널과 운영시간, 연결이 필요한 문의 유형 및 상담원에게 전달할 항목을 정합니다.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>HTML 데모는 사전 구성한 응답으로 동작합니다. 본사 조회, 실시간 가격, 상담원 연결은 운영 설계 단계입니다.</p>
+    <a href="https://kakaobusiness.gitbook.io/main/tool/chatbot/skill_guide/answer_json_format">카카오 챗봇 응답 형식</a>
+  </footer>
+</main>
+</body>
+</html>
