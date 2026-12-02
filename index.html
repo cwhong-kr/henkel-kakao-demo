@@ -89,6 +89,22 @@ h2 { font-size: var(--section); line-height: 1.4; letter-spacing: -.4px; }
   white-space: nowrap;
 }
 .reset-button:hover { background: var(--soft); }
+.studio-actions { display: flex; align-items: center; gap: var(--space-2); flex: none; }
+.scenario-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--focus);
+  font-size: var(--caption);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.scenario-link:hover { background: var(--soft); }
 .workspace {
   display: grid;
   grid-template-columns: 264px 432px 264px;
@@ -310,13 +326,21 @@ h2 { font-size: var(--section); line-height: 1.4; letter-spacing: -.4px; }
   .phone { height: 100%; min-height: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; }
   .composer { padding-bottom: max(var(--space-2), env(safe-area-inset-bottom)); }
 }
-</style>
+
+@media (max-width: 420px) {
+  .studio-brand > span:last-child { display: none; }
+  .studio-actions { gap: var(--space-1); }
+  .scenario-link { padding-inline: var(--space-2); }
+}</style>
   
 </head>
 <body>
   <header class="studio-header">
     <div class="studio-brand"><span class="henkel">Henkel</span><span class="brand-divider"></span><span>카카오톡 채널 데모</span></div>
-    <button class="reset-button" type="button" id="reset-demo"><span data-icon="rotate-ccw" aria-hidden="true"></span>데모 초기화</button>
+    <div class="studio-actions">
+      <a class="scenario-link" href="https://cwhong-kr.github.io/henkel-kakao-demo/scenarios.html" target="_blank" rel="noopener">전체 시나리오<span class="sr-only"> (새 탭)</span><span aria-hidden="true">↗</span></a>
+      <button class="reset-button" type="button" id="reset-demo"><span data-icon="rotate-ccw" aria-hidden="true"></span>데모 초기화</button>
+    </div>
   </header>
   <main class="workspace">
     <aside class="guide">
