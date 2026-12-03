@@ -351,6 +351,7 @@ h2 { font-size: var(--section); line-height: 1.4; letter-spacing: -.4px; }
         <button type="button" data-action="catalog" class="scenario-button"><span><strong>전체 제품</strong><small>제품 카드와 두 제품 비교</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
         <button type="button" data-action="homecare" class="scenario-button"><span><strong>시술 후 홈케어</strong><small>탈색·염색 후 집에서 관리하기</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
         <button type="button" data-action="salon" class="scenario-button"><span><strong>살롱 찾기</strong><small>원하는 제품과 지역으로 검색</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
+        <button type="button" data-action="hub" class="scenario-button"><span><strong>국내 공식몰</strong><small>제품, 주문·재입고, 살롱 회원 안내</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
         <button type="button" data-action="price" class="scenario-button"><span><strong>가격 문의</strong><small>선택한 제품의 판매가 안내</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
         <button type="button" data-action="consult" class="scenario-button"><span><strong>상담 문의</strong><small>대화에서 문의 내용 정리</small></span><span data-icon="chevron-right" aria-hidden="true"></span></button>
       </nav>
@@ -438,6 +439,7 @@ const mainMenu = [
   ['제품 찾기', 'recommend'],
   ['시술 후 홈케어', 'homecare'],
   ['살롱 찾기', 'salon'],
+  ['국내 공식몰', 'hub'],
   ['전체 제품', 'catalog'],
   ['가격 문의', 'price'],
   ['상담 문의', 'consult'],
@@ -445,6 +447,20 @@ const mainMenu = [
 const consultKinds = ['제품 선택', '가격·구매', '사용 후 불편'];
 const koreanBrand = 'https://www.pro-beauty-hub.co.kr/brands/schwarzkopf-professional.html';
 const koreanSupport = 'https://www.pro-beauty-hub.co.kr/meta/contact-us.html';
+const hubLinks = {
+  faq: 'https://www.pro-beauty-hub.co.kr/meta/faq.html',
+  terms: 'https://www.pro-beauty-hub.co.kr/meta/terms-of-use.html',
+  signup: 'https://www.pro-beauty-hub.co.kr/user/registration-form.html',
+  catalog: 'https://www.pro-beauty-hub.co.kr/products.html',
+  academy: 'https://www.shiseidoprofessionaledu.co.kr/',
+  fibreplex: 'https://www.pro-beauty-hub.co.kr/products/product-detail.html/2962558.html',
+};
+const hubMenu = [
+  ['국내 제품 찾기', 'hub-product'],
+  ['주문·재입고', 'hub-orders'],
+  ['살롱 회원·교육', 'hub-salon'],
+  ['처음 메뉴', 'home'],
+];
 const homecareChoices = [
   ['탈색 후 손상', 'homecare-plan', 'repair'],
   ['염색 후 컬러 관리', 'homecare-plan', 'color'],
@@ -667,8 +683,62 @@ function price(id) {
     return;
   }
   state.product = id;
-  addMessage(product.name + ' ' + capacity(product) + '의 국내 판매가는 판매처에 확인이 필요해요.');
-  choices([['제품 상세', 'detail', id], ['가격·구매 상담', 'consult-kind', '가격·구매'], ['전체 제품', 'catalog']]);
+  addMessage(product.name + ' ' + capacity(product) + '의 국내 취급 여부와 판매가는 확인이 필요해요. PRO BEAUTY HUB는 살롱 전문가용 공식몰이에요.');
+  choices([['제품 상세', 'detail', id], ['국내 공식몰', 'hub'], ['가격·구매 상담', 'consult-kind', '가격·구매']]);
+}
+
+function showHubMenu() {
+  addMessage('PRO BEAUTY HUB는 미용사 면허를 가진 살롱 전문가용 국내 공식몰이에요. 어떤 정보가 필요하세요?');
+  choices(hubMenu);
+}
+
+function showHubProduct() {
+  addMessage(responseCard('국내 공식몰 제품 찾기',
+    '슈바츠코프 프로페셔널 브랜드에서 한국어 제품 정보를 살펴보세요. 예시 상품은 파이버플렉스 파우더 블리치 450 g이며, 구매는 공식몰 로그인 후 진행해요.', [
+      webLink('상품 상세', hubLinks.fibreplex),
+      webLink('브랜드 보기', koreanBrand),
+    ]));
+  choices([['주문·재입고', 'hub-orders'], ['살롱 회원·교육', 'hub-salon'], ['국내몰 메뉴', 'hub']]);
+}
+
+function showHubOrderMenu() {
+  addMessage('주문·배송, 품절·재입고, 교환·반품 중 어떤 내용이 궁금하세요?');
+  choices([['주문·배송', 'hub-order-topic', 'delivery'], ['품절·재입고', 'hub-order-topic', 'stock'],
+    ['교환·반품', 'hub-order-topic', 'returns'], ['국내몰 메뉴', 'hub']]);
+}
+
+function showHubOrderTopic(topic) {
+  const answers = {
+    delivery: ['주문·배송 안내', '공식몰에 로그인한 뒤 마이페이지에서 내 주문 내역과 배송 현황을 확인할 수 있어요.',
+      webLink('공식몰 열기', 'https://www.pro-beauty-hub.co.kr/')],
+    stock: ['품절·재입고 안내', '상품 상세에 품절이 표시되면, 해당 페이지에서 알림 받기를 선택해 재입고 이메일을 받을 수 있어요. 현재 재고는 상품 페이지에서 확인해 주세요.',
+      webLink('국내 제품 목록', hubLinks.catalog)],
+    returns: ['교환·반품 안내', '교환·반품 기준은 공식몰 이용약관에서 확인해 주세요. 주문 취소나 오배송은 FAQ에서 담당 영업사원에게 문의하도록 안내하고 있어요.',
+      webLink('이용약관', hubLinks.terms)],
+  };
+  const [title, description, link] = answers[topic];
+  addMessage(responseCard(title, description, [link, webLink('공식몰 FAQ', hubLinks.faq)]));
+  choices([['다른 주문 문의', 'hub-orders'], ['국내몰 메뉴', 'hub']]);
+}
+
+function showHubSalonMenu() {
+  addMessage('살롱 전문가 가입, 입점·거래, 교육 중 필요한 안내를 골라주세요.');
+  choices([['살롱 회원 가입', 'hub-salon-topic', 'signup'], ['입점·거래 문의', 'hub-salon-topic', 'partner'],
+    ['교육 프로그램', 'hub-salon-topic', 'academy'], ['국내몰 메뉴', 'hub']]);
+}
+
+function showHubSalonTopic(topic) {
+  const answers = {
+    signup: ['살롱 회원 가입', '공식몰 가입 페이지에 사업자 정보를 입력한 뒤 승인 절차를 진행해요. 접수와 승인은 공식몰에서 확인해 주세요.',
+      webLink('가입 페이지', hubLinks.signup)],
+    partner: ['입점·거래 문의', '제품 추가 입점과 거래는 담당 영업사원 또는 공식몰 고객 서비스 센터로 문의할 수 있어요.',
+      webLink('공식몰 문의', koreanSupport)],
+    academy: ['교육 프로그램', 'PRO BEAUTY HUB에서 연결하는 아카데미의 교육 프로그램과 수강신청 페이지에서 최신 일정을 확인해 주세요.',
+      webLink('아카데미 열기', hubLinks.academy)],
+  };
+  const [title, description, link] = answers[topic];
+  addMessage(responseCard(title, description, [link]));
+  choices([['다른 살롱 안내', 'hub-salon'], ['국내몰 메뉴', 'hub']]);
 }
 
 function showHomecareMenu() {
@@ -754,6 +824,12 @@ function runAction(action, id) {
     case 'concern': return askColour(id);
     case 'colour': return showRecommendation(id);
     case 'catalog': return catalog();
+    case 'hub': return showHubMenu();
+    case 'hub-product': return showHubProduct();
+    case 'hub-orders': return showHubOrderMenu();
+    case 'hub-order-topic': return showHubOrderTopic(id);
+    case 'hub-salon': return showHubSalonMenu();
+    case 'hub-salon-topic': return showHubSalonTopic(id);
     case 'homecare': return showHomecareMenu();
     case 'homecare-plan': return showHomecarePlan(id);
     case 'salon': return startSalon(id);
@@ -790,8 +866,19 @@ function handleInput(text) {
   const products = PRODUCTS.filter(item => lower.includes(item.keyword) ||
     lower.includes(item.id) || item.aliases.some(alias => lower.includes(alias)));
   const product = products[0];
-  if (/환불|재고|배송|주문번호|미등록|등록되지|xyz/.test(lower)) return fallback();
-  if (/처음|메뉴|안녕/.test(lower)) return runAction('home');
+  if (/미등록|등록되지|xyz/.test(lower)) return fallback();
+  if (/^처음(?: 메뉴)?$|^메뉴$|^안녕/.test(lower)) return runAction('home');
+  if (/가려|알레르기|사용 후 불편/.test(lower)) return consult();
+  if (lower === '주문·재입고') return showHubOrderMenu();
+  if (lower === '살롱 회원·교육') return showHubSalonMenu();
+  if (/환불|반품|교환|오배송|주문\s*취소/.test(lower)) return showHubOrderTopic('returns');
+  if (/품절|재입고|재고/.test(lower)) return showHubOrderTopic('stock');
+  if (/배송|주문\s*(조회|내역|번호|현황)|주문.*언제|언제.*받/.test(lower)) return showHubOrderTopic('delivery');
+  if (/입점|거래\s*문의/.test(lower)) return showHubSalonTopic('partner');
+  if (/가입|회원\s*등록/.test(lower)) return showHubSalonTopic('signup');
+  if (/교육|아카데미|수강/.test(lower)) return showHubSalonTopic('academy');
+  if (/파이버\s*플렉스|fibreplex|2962558|국내\s*제품/.test(lower)) return showHubProduct();
+  if (/국내\s*공식몰|국내몰|프로\s*뷰티\s*허브|pro\s*beauty\s*hub/.test(lower)) return showHubMenu();
   if (awaiting === 'salon-region') {
     const region = value.replace(/[ \t]+/g, ' ');
     if (/^[가-힣]{1,12}(?: [가-힣]{1,8}){0,2}$/.test(region)) return showSalonSearch(region);

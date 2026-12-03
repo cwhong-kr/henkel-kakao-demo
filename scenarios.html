@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>헨켈 헤어케어 카카오챗봇 시나리오 제안</title>
-<meta name="description" content="제품 추천, 비교, 가격 안내와 상담 연결까지, 헨켈 헤어케어 챗봇의 고객 응대 시나리오 제안">
+<meta name="description" content="헤어케어 상담과 PRO BEAUTY HUB 국내 공식몰의 제품, 주문, 살롱 회원 안내를 담은 카카오챗봇 시나리오">
 <style>
   :root {
     --canvas:#f3f5f6; --paper:#fff; --ink:#1d232b; --muted:#58636d;
@@ -30,7 +30,8 @@
   .hero { padding-block:29px 21px; }
   .label { font-size:13px; color:var(--red); font-weight:700; }
   h1 { font-size:clamp(28px,4vw,44px); line-height:1.26; letter-spacing:-.045em; margin:4px 0 8px; }
-  .hero p:last-child { font-size:15px; color:var(--muted); }
+  .hero > p:not(.label) { font-size:15px; color:var(--muted); }
+  .scenario-jump { display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:10px; font-size:13px; font-weight:700; }
   .panel { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); }
   .section-head { display:flex; align-items:baseline; justify-content:space-between; gap:8px 20px; }
   h2 { font-size:20px; line-height:1.35; letter-spacing:-.025em; }
@@ -96,7 +97,7 @@
     .wordmark { font-size:20px; padding-inline:6px; }
     .launch { font-size:12px; padding:6px 8px; white-space:nowrap; }
     .hero { padding-block:20px 16px; }
-    .hero p:last-child { font-size:14px; }
+    .hero > p:not(.label) { font-size:14px; }
     .section-head { flex-wrap:wrap; }
     .flow,.handoff { padding:14px; }
     .columns { grid-template-columns:1fr auto; gap:3px 10px; }
@@ -140,13 +141,14 @@
   <header class="hero">
     <p class="label">고객 미팅 제안안</p>
     <h1>카카오톡 헤어케어 상담 시나리오</h1>
-    <p>제품 추천과 사용법부터 시술 후 홈케어, 살롱 검색, 가격과 상담 문의까지 확인해 보세요.</p>
+    <p>개인 고객의 헤어케어 상담과 살롱 전문가의 국내 공식몰 이용을 한곳에서 안내합니다.</p>
+    <nav class="scenario-jump" aria-label="시나리오 바로가기"><a href="#scenario-title">헤어케어 상담 8개</a><a href="#hub-title">국내 공식몰 안내 3개</a></nav>
   </header>
 
   <section class="flow panel" aria-labelledby="journey-title">
     <div class="section-head">
       <h2 id="journey-title">고객 상담 흐름</h2>
-      <p>운영 시 답변 가능한 범위는 승인된 제품·판매 정보에 따릅니다.</p>
+      <p>개인 고객 상담과 살롱 전문가용 공식몰 안내를 구분합니다.</p>
     </div>
     <figure>
       <svg class="diagram" viewBox="0 0 1120 176" role="img" aria-labelledby="scenario-flow-title scenario-flow-desc">
@@ -169,12 +171,12 @@
         <text class="note" x="112" y="104" text-anchor="middle">메뉴 선택 또는 직접 질문</text>
         <rect class="node" x="272" y="56" width="208" height="64" rx="6"/>
         <text class="title" x="376" y="83" text-anchor="middle">문의 유형 확인</text>
-        <text class="note" x="376" y="104" text-anchor="middle">제품·홈케어·살롱·상담</text>
+        <text class="note" x="376" y="104" text-anchor="middle">헤어케어·살롱·국내 공식몰</text>
         <path class="node question" d="M624 40 L708 88 L624 136 L540 88 Z"/>
         <text class="title" x="624" y="85" text-anchor="middle">답변할 정보가</text>
         <text class="title" x="624" y="106" text-anchor="middle">있나요?</text>
         <rect class="node answer" x="848" y="8" width="264" height="64" rx="6"/>
-        <text class="title" x="864" y="35">제품 정보 안내</text>
+        <text class="title" x="864" y="35">제품 정보·공식몰 안내</text>
         <text class="note" x="864" y="56">카드·말풍선으로 답변 및 다음 선택</text>
         <rect class="node" x="848" y="104" width="264" height="64" rx="6"/>
         <text class="title" x="864" y="131">추가 확인 또는 상담 안내</text>
@@ -182,7 +184,7 @@
       </svg>
       <ol class="mobile-flow" aria-label="고객 상담 단계">
         <li><strong>카카오톡에서 문의</strong><span>메뉴를 선택하거나 직접 질문합니다.</span></li>
-        <li><strong>문의 유형과 답변 가능 여부 확인</strong><span>제품·홈케어·살롱·상담 중 고객 문의를 파악합니다.</span></li>
+        <li><strong>문의 유형과 답변 가능 여부 확인</strong><span>헤어케어, 살롱 검색, 국내 공식몰 중 고객 문의를 파악합니다.</span></li>
         <li class="decision">
           <div><strong>정보 확인됨</strong><span>카드와 말풍선으로 답변합니다.</span></div>
           <div><strong>정보 부족</strong><span>다시 묻거나 상담 경로를 안내합니다.</span></div>
@@ -194,7 +196,7 @@
   <section class="scenario-section" aria-labelledby="scenario-title">
     <div class="section-head">
       <h2 id="scenario-title">문의 유형별 시나리오</h2>
-      <p>행을 펼치면 대화 예시와 운영 조건을 볼 수 있습니다.</p>
+      <p>헤어케어 상담 8개 · 항목을 펼치면 대화 예시를 볼 수 있습니다.</p>
     </div>
     <div class="panel board">
       <div class="columns column-head" aria-hidden="true"><span>문의 유형</span><span>고객 발화</span><span>챗봇 응답 흐름</span><span>현재 데모</span></div>
@@ -242,7 +244,7 @@
       <details>
         <summary class="columns"><span class="case">가격·구매처 문의</span><span class="ask">“250 ml 얼마예요? 어디서 사요?”</span><span class="route-copy">제품·용량 확인 → 판매 정보 안내 또는 확인 요청</span><span class="status sample">확인 안내 시연</span></summary>
         <div class="detail">
-          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 리페어 레스큐+ 샴푸 250 ml의 국내 판매가는 판매처에 확인이 필요해요.</p></div>
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 리페어 레스큐+ 샴푸 250 ml의 국내 취급 여부와 판매가는 확인이 필요해요. PRO BEAUTY HUB는 살롱 전문가용 공식몰입니다.</p></div>
           <div class="condition"><h3>운영 조건</h3><p>확인된 국내 판매처와 가격이 제공될 때만 출처나 구매 링크를 안내합니다. 가격 제공 여부·기준일·판매 채널을 확인합니다.</p></div>
         </div>
       </details>
@@ -265,6 +267,37 @@
     </div>
   </section>
 
+  <section class="scenario-section" aria-labelledby="hub-title">
+    <div class="section-head">
+      <h2 id="hub-title">국내 공식몰 안내</h2>
+      <p>PRO BEAUTY HUB · 미용사 면허를 가진 살롱 전문가 대상</p>
+    </div>
+    <div class="panel board">
+      <div class="columns column-head" aria-hidden="true"><span>문의 유형</span><span>고객 발화</span><span>챗봇 응답 흐름</span><span>현재 데모</span></div>
+      <details>
+        <summary class="columns"><span class="case">국내 공식몰 제품 찾기</span><span class="ask">“파이버플렉스 파우더 블리치 제품 페이지 보여줘.”</span><span class="route-copy">공식몰 상품 확인 → 한국어 상세와 브랜드 페이지</span><span class="status">사이트 연결</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 공식몰의 파이버플렉스 파우더 블리치 450 g 상세를 열어드릴게요. 구매는 공식몰 로그인 후 진행합니다.</p><p><a href="https://www.pro-beauty-hub.co.kr/products/product-detail.html/2962558.html" target="_blank" rel="noopener">파이버플렉스 상품 상세</a> · <a href="https://www.pro-beauty-hub.co.kr/brands/schwarzkopf-professional.html" target="_blank" rel="noopener">슈바츠코프 브랜드</a></p></div>
+          <div class="condition"><h3>운영 조건</h3><p>국내 상품 링크는 공식몰 상품 코드와 매칭합니다. 기존 보나큐어 3종의 국내 판매 여부는 별도 확인합니다.</p></div>
+        </div>
+      </details>
+      <details>
+        <summary class="columns"><span class="case">주문·배송·재입고·반품</span><span class="ask">“배송은 어디서 보고, 품절 알림은 어떻게 받아요?”</span><span class="route-copy">주문 유형 선택 → 마이페이지·상품 페이지·FAQ 안내</span><span class="status">FAQ 연결</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 주문 내역과 배송 현황은 로그인 후 마이페이지에서 확인하세요. 품절 상품은 상세 페이지에서 알림 받기를 선택하면 재입고 이메일을 받을 수 있어요.</p><p><a href="https://www.pro-beauty-hub.co.kr/meta/faq.html" target="_blank" rel="noopener">공식몰 FAQ</a> · <a href="https://www.pro-beauty-hub.co.kr/meta/terms-of-use.html" target="_blank" rel="noopener">이용약관</a></p></div>
+          <div class="condition"><h3>운영 조건</h3><p>주문 내역, 배송 상태, 재고와 재입고 알림은 공식몰에서 확인하거나 신청합니다. 챗봇은 확인 경로를 안내합니다.</p></div>
+        </div>
+      </details>
+      <details>
+        <summary class="columns"><span class="case">살롱 회원·입점·교육</span><span class="ask">“미용실을 운영하는데 가입이나 교육은 어떻게 해요?”</span><span class="route-copy">회원 가입·거래·교육 선택 → 해당 사이트로 연결</span><span class="status">사이트 연결</span></summary>
+        <div class="detail">
+          <div><h3>대화 예시</h3><p><strong>챗봇</strong> 미용사 면허를 가진 살롱 전문가라면 공식몰 가입을 신청할 수 있어요. 거래 문의는 고객 서비스 센터, 교육 일정은 아카데미에서 확인하세요.</p><p><a href="https://www.pro-beauty-hub.co.kr/user/registration-form.html" target="_blank" rel="noopener">가입 등록</a> · <a href="https://www.pro-beauty-hub.co.kr/meta/contact-us.html" target="_blank" rel="noopener">공식몰 문의</a> · <a href="https://www.shiseidoprofessionaledu.co.kr/" target="_blank" rel="noopener">아카데미</a></p></div>
+          <div class="condition"><h3>운영 조건</h3><p>사업자 정보 제출과 가입 승인은 공식몰에서 진행합니다. 거래와 교육은 연결한 사이트에서 최신 정보를 확인합니다.</p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <section class="panel handoff" aria-labelledby="meeting-title">
     <div class="section-head"><h2 id="meeting-title">미팅에서 정할 사항</h2><p>국내 제품 정보와 살롱 데이터의 제공 범위를 확인합니다.</p></div>
     <div class="handoff-grid">
@@ -276,6 +309,7 @@
 
   <footer>
     <p>HTML 데모는 사전 구성한 응답으로 동작합니다. 본사 조회, 실시간 가격, 상담원 연결은 운영 설계 단계입니다.</p>
+    <a href="https://www.pro-beauty-hub.co.kr/">PRO BEAUTY HUB</a>
     <a href="https://www.pro-beauty-hub.co.kr/brands/schwarzkopf-professional.html">슈바츠코프 프로페셔널 국내 브랜드</a>
     <a href="https://kakaobusiness.gitbook.io/main/tool/chatbot/skill_guide/answer_json_format">카카오 챗봇 응답 형식</a>
   </footer>
